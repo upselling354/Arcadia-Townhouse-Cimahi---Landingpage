@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arcadia Townhouse Cimahi | Cluster Eksklusif 13 Unit</title>
 
-  <!-- Preconnect & DNS Prefetch untuk Kecepatan Muat Maksimal di HP & Laptop -->
-  <link rel="dns-prefetch" href="https://wsrv.nl">
-  <link rel="preconnect" href="https://wsrv.nl" crossorigin>
+  <!-- Preconnect & Preload Gambar Utama agar Langsung Muncul Cepat di HP & PC -->
   <link rel="dns-prefetch" href="https://i.postimg.cc">
   <link rel="preconnect" href="https://i.postimg.cc" crossorigin>
+  <link rel="preload" as="image" href="https://i.postimg.cc/3JCpKH2c/photo-2024-10-17-11-15-33.jpg">
+  <link rel="preload" as="image" href="https://i.postimg.cc/YS716CM6/Tropical-Twin-Villas-with-Luxury-Cars.png">
+  <link rel="preload" as="image" href="https://i.postimg.cc/prjfQhhr/Luxury-Modern-House-with-Glass-Balcony.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -91,9 +92,8 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <img
-          src="https://wsrv.nl/?url=i.postimg.cc/3JCpKH2c/photo-2024-10-17-11-15-33.jpg&w=120&output=webp&q=85"
-          data-original-src="https://i.postimg.cc/3JCpKH2c/photo-2024-10-17-11-15-33.jpg"
-          data-fallback-src="https://placehold.co/80x80/064E3B/F59E0B?text=ARCADIA"
+          src="https://i.postimg.cc/3JCpKH2c/photo-2024-10-17-11-15-33.jpg"
+          data-label="ARCADIA"
           onerror="handleImgFallback(this)"
           alt="Logo Arcadia Townhouse Cimahi"
           class="w-10 h-10 rounded-xl object-contain bg-slate-900 p-0.5 border border-amber-500/50"
@@ -183,15 +183,13 @@
         <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md flex flex-col justify-between">
           <div>
             <!-- Clear Bright Facade Image -->
-            <div onclick="openImageModal('https://wsrv.nl/?url=i.postimg.cc/YS716CM6/Tropical-Twin-Villas-with-Luxury-Cars.png&w=1400&output=webp&q=90', 'Desain Fasad Tipe Calista (LB 55 m² / LT 76 m²)')" class="relative bg-slate-100 cursor-zoom-in group overflow-hidden">
+            <div onclick="openImageModal('https://i.postimg.cc/YS716CM6/Tropical-Twin-Villas-with-Luxury-Cars.png', 'Desain Fasad Tipe Calista (LB 55 m² / LT 76 m²)')" class="relative bg-slate-100 cursor-zoom-in group overflow-hidden">
               <img
-                src="https://wsrv.nl/?url=i.postimg.cc/YS716CM6/Tropical-Twin-Villas-with-Luxury-Cars.png&w=800&output=webp&q=85"
-                data-original-src="https://i.postimg.cc/YS716CM6/Tropical-Twin-Villas-with-Luxury-Cars.png"
-                data-fallback-src="https://placehold.co/800x550/064E3B/FFFFFF?text=Arcadia+Tipe+Calista+55%2F76"
+                src="https://i.postimg.cc/YS716CM6/Tropical-Twin-Villas-with-Luxury-Cars.png"
+                data-label="Tipe Calista (55/76)"
                 onload="this.classList.remove('img-skeleton')"
                 onerror="handleImgFallback(this)"
                 fetchpriority="high"
-                decoding="async"
                 alt="Fasad Arcadia Townhouse Tipe Calista 55/76"
                 class="w-full h-auto aspect-[4/3] object-cover img-skeleton group-hover:scale-105 transition-transform duration-500"
               />
@@ -239,15 +237,13 @@
         <div class="bg-white rounded-3xl border-2 border-amber-400 overflow-hidden shadow-md flex flex-col justify-between">
           <div>
             <!-- Clear Bright Facade Image -->
-            <div onclick="openImageModal('https://wsrv.nl/?url=i.postimg.cc/prjfQhhr/Luxury-Modern-House-with-Glass-Balcony.png&w=1400&output=webp&q=90', 'Desain Fasad Tipe Elysium (LB 65 m² / LT 75 m²)')" class="relative bg-slate-100 cursor-zoom-in group overflow-hidden">
+            <div onclick="openImageModal('https://i.postimg.cc/prjfQhhr/Luxury-Modern-House-with-Glass-Balcony.png', 'Desain Fasad Tipe Elysium (LB 65 m² / LT 75 m²)')" class="relative bg-slate-100 cursor-zoom-in group overflow-hidden">
               <img
-                src="https://wsrv.nl/?url=i.postimg.cc/prjfQhhr/Luxury-Modern-House-with-Glass-Balcony.png&w=800&output=webp&q=85"
-                data-original-src="https://i.postimg.cc/prjfQhhr/Luxury-Modern-House-with-Glass-Balcony.png"
-                data-fallback-src="https://placehold.co/800x550/D97706/FFFFFF?text=Arcadia+Tipe+Elysium+65%2F75"
+                src="https://i.postimg.cc/prjfQhhr/Luxury-Modern-House-with-Glass-Balcony.png"
+                data-label="Tipe Elysium (65/75)"
                 onload="this.classList.remove('img-skeleton')"
                 onerror="handleImgFallback(this)"
                 fetchpriority="high"
-                decoding="async"
                 alt="Fasad Arcadia Townhouse Tipe Elysium 65/75"
                 class="w-full h-auto aspect-[4/3] object-cover img-skeleton group-hover:scale-105 transition-transform duration-500"
               />
@@ -305,11 +301,10 @@
 
       <!-- Gambar Siteplan Utama -->
       <div class="max-w-4xl mx-auto mb-12">
-        <div onclick="openImageModal('https://wsrv.nl/?url=i.postimg.cc/y8dVCynq/Arcadia-Cimahi-Townhouse-Site-Plan.png&w=1600&output=webp&q=90', 'Masterplan & Ketersediaan Unit Arcadia Townhouse Cimahi')" class="relative bg-slate-100 rounded-3xl overflow-hidden border border-slate-200 shadow-lg cursor-zoom-in group">
+        <div onclick="openImageModal('https://i.postimg.cc/y8dVCynq/Arcadia-Cimahi-Townhouse-Site-Plan.png', 'Masterplan & Ketersediaan Unit Arcadia Townhouse Cimahi')" class="relative bg-slate-100 rounded-3xl overflow-hidden border border-slate-200 shadow-lg cursor-zoom-in group">
           <img
-            src="https://wsrv.nl/?url=i.postimg.cc/y8dVCynq/Arcadia-Cimahi-Townhouse-Site-Plan.png&w=1100&output=webp&q=85"
-            data-original-src="https://i.postimg.cc/y8dVCynq/Arcadia-Cimahi-Townhouse-Site-Plan.png"
-            data-fallback-src="https://placehold.co/1200x800/064E3B/F59E0B?text=SITEPLAN+ARCADIA+TOWNHOUSE+CIMAHI"
+            src="https://i.postimg.cc/y8dVCynq/Arcadia-Cimahi-Townhouse-Site-Plan.png"
+            data-label="Siteplan Arcadia Townhouse Cimahi"
             onload="this.classList.remove('img-skeleton')"
             onerror="handleImgFallback(this)"
             loading="lazy"
@@ -415,12 +410,11 @@
         </div>
 
         <div class="grid sm:grid-cols-2 gap-6">
-          <div onclick="openImageModal('https://wsrv.nl/?url=i.postimg.cc/Dw2SJG67/Rainy-Arcadia-Townhouse-Entrance-(1).png&w=1400&output=webp&q=90', 'Akses Gerbang Utama & Infrastruktur Jalan Arcadia Townhouse')" class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm cursor-zoom-in group">
+          <div onclick="openImageModal('https://i.postimg.cc/Dw2SJG67/Rainy-Arcadia-Townhouse-Entrance-(1).png', 'Akses Gerbang Utama & Infrastruktur Jalan Arcadia Townhouse')" class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm cursor-zoom-in group">
             <div class="relative overflow-hidden">
               <img
-                src="https://wsrv.nl/?url=i.postimg.cc/Dw2SJG67/Rainy-Arcadia-Townhouse-Entrance-(1).png&w=800&output=webp&q=85"
-                data-original-src="https://i.postimg.cc/Dw2SJG67/Rainy-Arcadia-Townhouse-Entrance-(1).png"
-                data-fallback-src="https://placehold.co/800x520/E2E8F0/064E3B?text=Akses+Gerbang+Arcadia+Townhouse"
+                src="https://i.postimg.cc/Dw2SJG67/Rainy-Arcadia-Townhouse-Entrance-(1).png"
+                data-label="Akses Gerbang Utama Arcadia"
                 onload="this.classList.remove('img-skeleton')"
                 onerror="handleImgFallback(this)"
                 loading="lazy"
@@ -438,12 +432,11 @@
             </div>
           </div>
 
-          <div onclick="openImageModal('https://wsrv.nl/?url=i.postimg.cc/fT73RCxv/Whats-App-Image-2026-12-11-at-13-36-22.jpg&w=1400&output=webp&q=90', 'Progres Pembangunan Unit Arcadia Townhouse Cimahi')" class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm cursor-zoom-in group">
+          <div onclick="openImageModal('https://i.postimg.cc/fT73RCxv/Whats-App-Image-2026-12-11-at-13-36-22.jpg', 'Progres Pembangunan Unit Arcadia Townhouse Cimahi')" class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm cursor-zoom-in group">
             <div class="relative overflow-hidden">
               <img
-                src="https://wsrv.nl/?url=i.postimg.cc/fT73RCxv/Whats-App-Image-2026-12-11-at-13-36-22.jpg&w=800&output=webp&q=85"
-                data-original-src="https://i.postimg.cc/fT73RCxv/Whats-App-Image-2026-12-11-at-13-36-22.jpg"
-                data-fallback-src="https://placehold.co/800x520/E2E8F0/064E3B?text=Progres+Bangunan+Arcadia"
+                src="https://i.postimg.cc/fT73RCxv/Whats-App-Image-2026-12-11-at-13-36-22.jpg"
+                data-label="Progres Bangunan Arcadia"
                 onload="this.classList.remove('img-skeleton')"
                 onerror="handleImgFallback(this)"
                 loading="lazy"
@@ -474,12 +467,11 @@
         </div>
 
         <div class="grid sm:grid-cols-2 gap-6">
-          <div onclick="openImageModal('https://wsrv.nl/?url=i.postimg.cc/5jcxVX4r/Chat-GPT-Image-Dec-11-2026-02-26-36-PM.png&w=1400&output=webp&q=90', 'Dokumentasi Akad & Penyerahan Legalitas Konsumen Arcadia')" class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm cursor-zoom-in group">
+          <div onclick="openImageModal('https://i.postimg.cc/5jcxVX4r/Chat-GPT-Image-Dec-11-2026-02-26-36-PM.png', 'Dokumentasi Akad & Penyerahan Legalitas Konsumen Arcadia')" class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm cursor-zoom-in group">
             <div class="relative overflow-hidden">
               <img
-                src="https://wsrv.nl/?url=i.postimg.cc/5jcxVX4r/Chat-GPT-Image-Dec-11-2026-02-26-36-PM.png&w=800&output=webp&q=85"
-                data-original-src="https://i.postimg.cc/5jcxVX4r/Chat-GPT-Image-Dec-11-2026-02-26-36-PM.png"
-                data-fallback-src="https://placehold.co/800x520/FEF3C7/92400E?text=Dokumentasi+Akad+Konsumen+1"
+                src="https://i.postimg.cc/5jcxVX4r/Chat-GPT-Image-Dec-11-2026-02-26-36-PM.png"
+                data-label="Dokumentasi Akad Resmi"
                 onload="this.classList.remove('img-skeleton')"
                 onerror="handleImgFallback(this)"
                 loading="lazy"
@@ -497,12 +489,11 @@
             </div>
           </div>
 
-          <div onclick="openImageModal('https://wsrv.nl/?url=i.postimg.cc/nM8HJXFP/Signing-Documents-in-the-Lounge.png&w=1400&output=webp&q=90', 'Momen Akad Keluarga Pembeli Unit Arcadia Townhouse')" class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm cursor-zoom-in group">
+          <div onclick="openImageModal('https://i.postimg.cc/nM8HJXFP/Signing-Documents-in-the-Lounge.png', 'Momen Akad Keluarga Pembeli Unit Arcadia Townhouse')" class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm cursor-zoom-in group">
             <div class="relative overflow-hidden">
               <img
-                src="https://wsrv.nl/?url=i.postimg.cc/nM8HJXFP/Signing-Documents-in-the-Lounge.png&w=800&output=webp&q=85"
-                data-original-src="https://i.postimg.cc/nM8HJXFP/Signing-Documents-in-the-Lounge.png"
-                data-fallback-src="https://placehold.co/800x520/FEF3C7/92400E?text=Dokumentasi+Akad+Konsumen+2"
+                src="https://i.postimg.cc/nM8HJXFP/Signing-Documents-in-the-Lounge.png"
+                data-label="Momen Akad Konsumen"
                 onload="this.classList.remove('img-skeleton')"
                 onerror="handleImgFallback(this)"
                 loading="lazy"
@@ -663,27 +654,33 @@
   <script>
     const WA_NUMBER = "6285188517599";
 
-    // Sistem Fallback 3 Lapis agar gambar tidak pernah rusak atau blank
+    // Sistem Fallback Lokal (SVG Data URI) + Auto-Retry jika sinyal HP terputus
     function handleImgFallback(imgEl) {
       try {
         if (!imgEl) return;
-        const step = parseInt(imgEl.getAttribute('data-err-step') || '0', 10);
-        const originalSrc = imgEl.getAttribute('data-original-src');
-        const fallbackSrc = imgEl.getAttribute('data-fallback-src');
+        const retries = parseInt(imgEl.getAttribute('data-retries') || '0', 10);
+        const rawUrl = imgEl.getAttribute('data-raw-url') || imgEl.src.split('?')[0];
+        imgEl.setAttribute('data-raw-url', rawUrl);
 
-        if (step === 0 && originalSrc && imgEl.src !== originalSrc) {
-          imgEl.setAttribute('data-err-step', '1');
-          imgEl.src = originalSrc;
-        } else if (step === 1 && originalSrc) {
-          imgEl.setAttribute('data-err-step', '2');
+        if (retries < 2) {
+          imgEl.setAttribute('data-retries', String(retries + 1));
           setTimeout(function () {
-            imgEl.src = originalSrc + (originalSrc.indexOf('?') !== -1 ? '&' : '?') + 'retry=' + Date.now();
-          }, 1200);
-        } else if (fallbackSrc && imgEl.src !== fallbackSrc) {
-          imgEl.setAttribute('data-err-step', '3');
-          imgEl.src = fallbackSrc;
-          imgEl.classList.remove('img-skeleton');
+            imgEl.src = rawUrl + '?v=' + Date.now();
+          }, 900 * (retries + 1));
+          return;
         }
+
+        const label = imgEl.getAttribute('data-label') || 'Arcadia Townhouse Cimahi';
+        const svgFallback = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="550" viewBox="0 0 800 550">' +
+          '<rect width="800" height="550" fill="#064E3B"/>' +
+          '<text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-weight="bold" font-size="26">' + label + '</text>' +
+          '<text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#D1FAE5" font-family="sans-serif" font-size="16">Arcadia Townhouse Cimahi</text>' +
+          '</svg>'
+        );
+        imgEl.onerror = null;
+        imgEl.src = svgFallback;
+        imgEl.classList.remove('img-skeleton');
       } catch (err) {
         console.warn('Image fallback error:', err);
       }
