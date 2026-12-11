@@ -1,4 +1,12 @@
-<!-- Definisi Awal Fallback Gambar (Lokal Vercel -> Multi-Ekstensi -> GitHub Raw -> SVG Lokal) -->
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Arcadia Townhouse Cimahi | Cluster Eksklusif 13 Unit</title>
+
+  <!-- Definisi Awal Fallback Gambar (Mencari Lokal Vercel Multi-Nama & Multi-Ekstensi -> GitHub CDN -> Backup) -->
   <script>
     window.handleImgFallback = function(imgEl) {
       try {
@@ -8,38 +16,46 @@
         if (!imgEl.getAttribute('data-orig-src')) {
           imgEl.setAttribute('data-orig-src', origSrc);
         }
-        const backupUrl = imgEl.getAttribute('data-backup-src');
+        const backupUrl = imgEl.getAttribute('data-backup-src') || '';
+        const altName = imgEl.getAttribute('data-alt-name') || '';
         const baseName = origSrc.replace(/^\.\/images\//, '').replace(/\.[^/.]+$/, '');
 
-        // Tahap 1-3: Otomatis coba ekstensi lain di folder /images/ Vercel (.jpg, .png, .jpeg)
-        const altExts = ['jpg', 'png', 'jpeg'];
-        if (step < altExts.length && baseName) {
+        // Daftar kandidat URL yang akan dicoba satu per satu secara otomatis
+        const candidates = [];
+        if (baseName) {
+          candidates.push('./images/' + baseName + '.jpg');
+          candidates.push('./images/' + baseName + '.png');
+          candidates.push('./images/' + baseName + '.jpeg');
+        }
+        if (altName) {
+          candidates.push('./images/' + altName + '.webp');
+          candidates.push('./images/' + altName + '.png');
+          candidates.push('./images/' + altName + '.jpg');
+        }
+        if (baseName) {
+          candidates.push('https://cdn.jsdelivr.net/gh/upselling354/Arcadia-Townhouse-Cimahi---Landingpage@main/images/' + baseName + '.webp');
+          candidates.push('https://cdn.jsdelivr.net/gh/upselling354/Arcadia-Townhouse-Cimahi---Landingpage@main/images/' + baseName + '.jpg');
+          candidates.push('https://cdn.jsdelivr.net/gh/upselling354/Arcadia-Townhouse-Cimahi---Landingpage@main/images/' + baseName + '.png');
+        }
+        if (backupUrl) {
+          candidates.push(backupUrl);
+        }
+
+        if (step < candidates.length) {
           imgEl.setAttribute('data-step', String(step + 1));
-          imgEl.src = './images/' + baseName + '.' + altExts[step];
+          imgEl.src = candidates[step];
           return;
         }
 
-        // Tahap 4: Tarik langsung dari CDN GitHub Public Repository Anda
-        if (step === 3 && baseName) {
-          imgEl.setAttribute('data-step', '4');
-          imgEl.src = 'https://raw.githubusercontent.com/upselling354/Arcadia-Townhouse-Cimahi---Landingpage/main/images/' + baseName + '.webp';
-          return;
-        }
-
-        // Tahap 5: Beralih ke URL Backup Online
-        if (step === 4 && backupUrl) {
-          imgEl.setAttribute('data-step', '5');
-          imgEl.src = backupUrl;
-          return;
-        }
-
-        // Tahap 6: Tampilkan Kartu Vektor SVG Lokal (Tidak pernah broken image)
+        // Fallback SVG Lokal Informatif jika semua kandidat belum ditemukan
         const label = imgEl.getAttribute('data-label') || 'Arcadia Townhouse Cimahi';
+        const expectedFile = origSrc.replace(/^\.\//, '');
         const svgFallback = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
           '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="550" viewBox="0 0 800 550">' +
           '<rect width="800" height="550" fill="#064E3B"/>' +
-          '<text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-size="28" font-weight="bold">' + label + '</text>' +
-          '<text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#D1FAE5" font-family="sans-serif" font-size="16">Arcadia Townhouse Cimahi</text>' +
+          '<text x="50%" y="44%" dominant-baseline="middle" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-size="28" font-weight="bold">' + label + '</text>' +
+          '<text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" fill="#D1FAE5" font-family="sans-serif" font-size="16">Arcadia Townhouse Cimahi</text>' +
+          '<text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="#A7F3D0" font-family="monospace" font-size="13">File dibutuhkan: ' + expectedFile + '</text>' +
           '</svg>'
         );
         imgEl.onerror = null;
@@ -135,6 +151,7 @@
       <div class="flex items-center gap-3">
         <img
           src="./images/logo-arcadia.jpg"
+          data-alt-name="photo-2024-10-17-11-15-33"
           data-backup-src="https://i.postimg.cc/3JCpKH2c/photo-2024-10-17-11-15-33.jpg"
           referrerpolicy="no-referrer"
           data-label="ARCADIA"
@@ -230,6 +247,7 @@
             <div onclick="openImageModal(this, 'Desain Fasad Tipe Calista (LB 55 m² / LT 76 m²)')" class="relative bg-slate-100 cursor-zoom-in group overflow-hidden">
               <img
                 src="./images/fasad-calista.webp"
+                data-alt-name="Tropical-Twin-Villas-with-Luxury-Cars"
                 data-backup-src="https://i.postimg.cc/YS716CM6/Tropical-Twin-Villas-with-Luxury-Cars.png"
                 referrerpolicy="no-referrer"
                 data-label="Tipe Calista (55/76)"
@@ -286,6 +304,7 @@
             <div onclick="openImageModal(this, 'Desain Fasad Tipe Elysium (LB 65 m² / LT 75 m²)')" class="relative bg-slate-100 cursor-zoom-in group overflow-hidden">
               <img
                 src="./images/fasad-elysium.webp"
+                data-alt-name="Luxury-Modern-House-with-Glass-Balcony"
                 data-backup-src="https://i.postimg.cc/prjfQhhr/Luxury-Modern-House-with-Glass-Balcony.png"
                 referrerpolicy="no-referrer"
                 data-label="Tipe Elysium (65/75)"
@@ -352,6 +371,7 @@
         <div onclick="openImageModal(this, 'Masterplan & Ketersediaan Unit Arcadia Townhouse Cimahi')" class="relative bg-slate-100 rounded-3xl overflow-hidden border border-slate-200 shadow-lg cursor-zoom-in group">
           <img
             src="./images/siteplan-arcadia.webp"
+            data-alt-name="Arcadia-Cimahi-Townhouse-Site-Plan"
             data-backup-src="https://i.postimg.cc/y8dVCynq/Arcadia-Cimahi-Townhouse-Site-Plan.png"
             referrerpolicy="no-referrer"
             data-label="Siteplan Arcadia Townhouse Cimahi"
@@ -464,6 +484,7 @@
             <div class="relative overflow-hidden">
               <img
                 src="./images/gerbang-arcadia.webp"
+                data-alt-name="Rainy-Arcadia-Townhouse-Entrance"
                 data-backup-src="https://i.postimg.cc/Dw2SJG67/Rainy-Arcadia-Townhouse-Entrance-(1).png"
                 referrerpolicy="no-referrer"
                 data-label="Akses Gerbang Utama Arcadia"
@@ -488,6 +509,7 @@
             <div class="relative overflow-hidden">
               <img
                 src="./images/progres-bangunan.webp"
+                data-alt-name="Whats-App-Image-2026-12-11-at-13-36-22"
                 data-backup-src="https://i.postimg.cc/fT73RCxv/Whats-App-Image-2026-12-11-at-13-36-22.jpg"
                 referrerpolicy="no-referrer"
                 data-label="Progres Bangunan Arcadia"
@@ -525,6 +547,7 @@
             <div class="relative overflow-hidden">
               <img
                 src="./images/akad-1.webp"
+                data-alt-name="Chat-GPT-Image-Dec-11-2026-02-26-36-PM"
                 data-backup-src="https://i.postimg.cc/5jcxVX4r/Chat-GPT-Image-Dec-11-2026-02-26-36-PM.png"
                 referrerpolicy="no-referrer"
                 data-label="Dokumentasi Akad Resmi"
@@ -549,6 +572,7 @@
             <div class="relative overflow-hidden">
               <img
                 src="./images/akad-2.webp"
+                data-alt-name="Signing-Documents-in-the-Lounge"
                 data-backup-src="https://i.postimg.cc/nM8HJXFP/Signing-Documents-in-the-Lounge.png"
                 referrerpolicy="no-referrer"
                 data-label="Momen Akad Konsumen"
