@@ -25,7 +25,7 @@
       t.src=v;s=b.getElementsByTagName(e)[0];
       s.parentNode.insertBefore(t,s)}(window, document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1093477063257656');
+      fbq('init', '3129369803921418');
       fbq('track', 'PageView');
     } catch (err) {
       console.warn('Meta Pixel skipped:', err);
@@ -79,7 +79,7 @@
   <!-- Meta Pixel Noscript -->
   <noscript>
     <img height="1" width="1" style="display:none"
-         src="https://www.facebook.com/tr?id=1093477063257656&ev=PageView&noscript=1" alt="" />
+         src="https://www.facebook.com/tr?id=3129369803921418&ev=PageView&noscript=1" alt="" />
   </noscript>
 
   <!-- TOP URGENCY BAR -->
@@ -719,18 +719,7 @@
     // Tombol Pemesanan Langsung Per Unit via WhatsApp
     function orderUnitViaWA(unitName) {
       try {
-        const isElysium = unitName.indexOf('ELYSIUM') !== -1;
-        const unitValue = isElysium ? 995000000 : 750000000;
-        const unitId = isElysium ? 'ARCADIA-ELYSIUM-65-CASH' : 'ARCADIA-CALISTA-55-CASH';
-
         if (typeof fbq === 'function') {
-          fbq('track', 'AddToCart', {
-            content_name: unitName,
-            content_type: 'product',
-            content_ids: [unitId],
-            value: unitValue,
-            currency: 'IDR'
-          });
           fbq('track', 'Contact', {
             content_name: unitName,
             content_category: 'Direct WhatsApp Cash/12x Booking'
@@ -747,13 +736,6 @@
     // Scroll Halus ke Formulir Booking
     function scrollToBooking(source) {
       try {
-        if (typeof fbq === 'function') {
-          fbq('track', 'AddToCart', {
-            content_name: 'Promo Cash & 12x Arcadia Diskon 192 Jt',
-            content_category: source || 'CTA Button',
-            currency: 'IDR'
-          });
-        }
         const el = document.getElementById('booking');
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
@@ -763,7 +745,7 @@
       }
     }
 
-    // Pengiriman Formulir Booking ke WhatsApp
+    // Pengiriman Formulir Booking ke WhatsApp (Satu-satunya pemicu AddToCart)
     function handleFormSubmit(e) {
       try {
         if (e && e.preventDefault) e.preventDefault();
@@ -781,11 +763,6 @@
             content_name: unit,
             content_type: 'product',
             content_ids: [unitId],
-            value: unitValue,
-            currency: 'IDR'
-          });
-          fbq('track', 'Lead', {
-            content_name: unit,
             buyer_name: name,
             visit_schedule: visit,
             value: unitValue,
