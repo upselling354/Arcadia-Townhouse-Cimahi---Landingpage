@@ -1,36 +1,39 @@
-<!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="referrer" content="no-referrer">
-  <title>Arcadia Townhouse Cimahi | Cluster Eksklusif 13 Unit</title>
-
-  <!-- Definisi Awal Fallback Gambar (Lokal Vercel -> Server Online -> SVG Lokal) -->
+<!-- Definisi Awal Fallback Gambar (Lokal Vercel -> Multi-Ekstensi -> GitHub Raw -> SVG Lokal) -->
   <script>
     window.handleImgFallback = function(imgEl) {
       try {
         if (!imgEl) return;
         const step = parseInt(imgEl.getAttribute('data-step') || '0', 10);
+        const origSrc = imgEl.getAttribute('data-orig-src') || imgEl.getAttribute('src') || '';
+        if (!imgEl.getAttribute('data-orig-src')) {
+          imgEl.setAttribute('data-orig-src', origSrc);
+        }
         const backupUrl = imgEl.getAttribute('data-backup-src');
-        imgEl.setAttribute('referrerpolicy', 'no-referrer');
+        const baseName = origSrc.replace(/^\.\/images\//, '').replace(/\.[^/.]+$/, '');
 
-        // Tahap 1: Jika file lokal /images/... belum ada di Vercel, otomatis beralih ke URL Backup Online
-        if (step === 0 && backupUrl) {
-          imgEl.setAttribute('data-step', '1');
+        // Tahap 1-3: Otomatis coba ekstensi lain di folder /images/ Vercel (.jpg, .png, .jpeg)
+        const altExts = ['jpg', 'png', 'jpeg'];
+        if (step < altExts.length && baseName) {
+          imgEl.setAttribute('data-step', String(step + 1));
+          imgEl.src = './images/' + baseName + '.' + altExts[step];
+          return;
+        }
+
+        // Tahap 4: Tarik langsung dari CDN GitHub Public Repository Anda
+        if (step === 3 && baseName) {
+          imgEl.setAttribute('data-step', '4');
+          imgEl.src = 'https://raw.githubusercontent.com/upselling354/Arcadia-Townhouse-Cimahi---Landingpage/main/images/' + baseName + '.webp';
+          return;
+        }
+
+        // Tahap 5: Beralih ke URL Backup Online
+        if (step === 4 && backupUrl) {
+          imgEl.setAttribute('data-step', '5');
           imgEl.src = backupUrl;
           return;
         }
 
-        // Tahap 2: Coba jalur CDN WebP jika URL Backup Online mengalami kendala jaringan seluler
-        if (step === 1 && backupUrl) {
-          imgEl.setAttribute('data-step', '2');
-          const cleanHostPath = backupUrl.replace(/^https?:\/\//, '');
-          imgEl.src = 'https://images.weserv.nl/?url=' + encodeURIComponent(cleanHostPath) + '&w=1000&output=webp';
-          return;
-        }
-
-        // Tahap 3: Tampilkan Kartu Vektor SVG Lokal (Tidak pernah broken image)
+        // Tahap 6: Tampilkan Kartu Vektor SVG Lokal (Tidak pernah broken image)
         const label = imgEl.getAttribute('data-label') || 'Arcadia Townhouse Cimahi';
         const svgFallback = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
           '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="550" viewBox="0 0 800 550">' +
