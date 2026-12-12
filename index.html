@@ -291,7 +291,7 @@
           </div>
 
           <div class="px-6 pb-6 sm:px-8 sm:pb-8">
-            <button type="button" onclick="orderUnitViaWA('TIPE CALISTA (Mulai 700 Jt-an - Skema Cash/12x)')" class="w-full bg-emerald-900 hover:bg-emerald-800 text-white font-bold py-3.5 px-6 rounded-xl shadow transition active:scale-95 text-sm">
+            <button type="button" onclick="scrollToBooking('Tipe CALISTA (55/76) - Mulai 700 Jt-an (Cash Keras)')" class="w-full bg-emerald-900 hover:bg-emerald-800 text-white font-bold py-3.5 px-6 rounded-xl shadow transition active:scale-95 text-sm">
               Minta Pricelist Tipe Calista →
             </button>
           </div>
@@ -348,7 +348,7 @@
           </div>
 
           <div class="px-6 pb-6 sm:px-8 sm:pb-8">
-            <button type="button" onclick="orderUnitViaWA('TIPE ELYSIUM (Mulai 900 Jt-an - Diskon Cash 192 Jt)')" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3.5 px-6 rounded-xl shadow transition active:scale-95 text-sm">
+            <button type="button" onclick="scrollToBooking('Tipe ELYSIUM (65/75) - Mulai 900 Jt-an (Diskon Cash 192 Jt)')" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3.5 px-6 rounded-xl shadow transition active:scale-95 text-sm">
               Amankan Diskon 192 Jt Tipe Elysium →
             </button>
           </div>
@@ -778,29 +778,26 @@
       }
     }
 
-    // Tombol Pemesanan Langsung Per Unit via WhatsApp
-    function orderUnitViaWA(unitName) {
+    // Scroll Halus ke Formulir Booking + Otomatis Pilih Unit & Fokus ke Kolom Nama
+    function scrollToBooking(preselectUnit) {
       try {
-        if (typeof fbq === 'function') {
-          fbq('track', 'Contact', {
-            content_name: unitName,
-            content_category: 'Direct WhatsApp Cash/12x Booking'
-          });
+        const unitSelect = document.getElementById('waUnitSelect');
+        if (unitSelect && preselectUnit) {
+          for (let i = 0; i < unitSelect.options.length; i++) {
+            if (unitSelect.options[i].value === preselectUnit) {
+              unitSelect.selectedIndex = i;
+              break;
+            }
+          }
         }
 
-        const rawText = 'Halo Admin Arcadia Townhouse Cimahi, saya tertarik dengan *' + unitName + '* (Promo Diskon Cash hingga 192 Juta All-In, Split SHM & PBG). Mohon kirimkan pricelist Cash Keras & Cicil 12x serta jadwal survey lokasi. [META:LP]';
-        window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(rawText), '_blank');
-      } catch (err) {
-        console.warn('Order WA error:', err);
-      }
-    }
-
-    // Scroll Halus ke Formulir Booking
-    function scrollToBooking(source) {
-      try {
         const el = document.getElementById('booking');
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
+          setTimeout(function () {
+            const nameInput = document.getElementById('waBuyerName');
+            if (nameInput) nameInput.focus({ preventScroll: true });
+          }, 550);
         }
       } catch (err) {
         console.warn('Scroll error:', err);
