@@ -1,102 +1,18 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="referrer" content="no-referrer" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
   <title>Arcadia Townhouse Cimahi | Cluster Eksklusif 13 Unit</title>
 
-  <!-- Definisi Awal Fallback Gambar (Mencari Lokal Vercel Multi-Nama & Multi-Ekstensi -> GitHub CDN -> Backup) -->
-  <script>
-    window.handleImgFallback = function(imgEl) {
-      try {
-        if (!imgEl) return;
-        const step = parseInt(imgEl.getAttribute('data-step') || '0', 10);
-        const origSrc = imgEl.getAttribute('data-orig-src') || imgEl.getAttribute('src') || '';
-        if (!imgEl.getAttribute('data-orig-src')) {
-          imgEl.setAttribute('data-orig-src', origSrc);
-        }
-        const backupUrl = imgEl.getAttribute('data-backup-src') || '';
-        const altName = imgEl.getAttribute('data-alt-name') || '';
-        const baseName = origSrc.replace(/^\.\/images\//, '').replace(/\.[^/.]+$/, '');
-
-        // Daftar kandidat URL yang akan dicoba satu per satu secara otomatis
-        const candidates = [];
-        if (baseName) {
-          candidates.push('./images/' + baseName + '.jpg');
-          candidates.push('./images/' + baseName + '.png');
-          candidates.push('./images/' + baseName + '.jpeg');
-        }
-        if (altName) {
-          candidates.push('./images/' + altName + '.webp');
-          candidates.push('./images/' + altName + '.png');
-          candidates.push('./images/' + altName + '.jpg');
-        }
-        if (baseName) {
-          candidates.push('https://cdn.jsdelivr.net/gh/upselling354/Arcadia-Townhouse-Cimahi---Landingpage@main/images/' + baseName + '.webp');
-          candidates.push('https://cdn.jsdelivr.net/gh/upselling354/Arcadia-Townhouse-Cimahi---Landingpage@main/images/' + baseName + '.jpg');
-          candidates.push('https://cdn.jsdelivr.net/gh/upselling354/Arcadia-Townhouse-Cimahi---Landingpage@main/images/' + baseName + '.png');
-        }
-        if (backupUrl) {
-          candidates.push(backupUrl);
-        }
-
-        if (step < candidates.length) {
-          imgEl.setAttribute('data-step', String(step + 1));
-          imgEl.src = candidates[step];
-          return;
-        }
-
-        // Fallback SVG Lokal Informatif jika semua kandidat belum ditemukan
-        const label = imgEl.getAttribute('data-label') || 'Arcadia Townhouse Cimahi';
-        const expectedFile = origSrc.replace(/^\.\//, '');
-        const svgFallback = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="550" viewBox="0 0 800 550">' +
-          '<rect width="800" height="550" fill="#064E3B"/>' +
-          '<text x="50%" y="44%" dominant-baseline="middle" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-size="28" font-weight="bold">' + label + '</text>' +
-          '<text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" fill="#D1FAE5" font-family="sans-serif" font-size="16">Arcadia Townhouse Cimahi</text>' +
-          '<text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="#A7F3D0" font-family="monospace" font-size="13">File dibutuhkan: ' + expectedFile + '</text>' +
-          '</svg>'
-        );
-        imgEl.onerror = null;
-        imgEl.src = svgFallback;
-      } catch (err) {
-        console.warn('Image fallback error:', err);
-      }
-    };
-  </script>
-
-  <!-- Preconnect ke CDN & Fonts -->
-  <link rel="dns-prefetch" href="https://i.postimg.cc">
-  <link rel="preconnect" href="https://i.postimg.cc" crossorigin>
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <!-- Meta Pixel Code (Safe Async Wrapper) -->
-  <script>
-    try {
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '3129369803921418');
-      fbq('track', 'PageView');
-    } catch (err) {
-      console.warn('Meta Pixel skipped:', err);
-    }
-  </script>
-  <!-- End Meta Pixel Code -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-
   <script>
     tailwind.config = {
       theme: {
@@ -104,10 +20,10 @@
           colors: {
             brand: {
               emerald: '#064E3B',
-              dark: '#042F2E',
+              emeraldDark: '#04382A',
               gold: '#D97706',
-              amber: '#F59E0B',
-              cream: '#FFFBEB'
+              goldLight: '#FEF3C7',
+              cream: '#FAFAF9'
             }
           },
           fontFamily: {
@@ -119,162 +35,218 @@
     };
   </script>
 
+  <!-- Image Loader & Auto-Fallback Script (Didefinisikan di head agar langsung siap sebelum gambar dimuat) -->
+  <script>
+    window.handleImgFallback = function (img, titleText, fileNameHint) {
+      try {
+        var step = parseInt(img.getAttribute('data-retry-step') || '0', 10);
+        var altNames = (img.getAttribute('data-alt-names') || '').split('|').filter(Boolean);
+        var backupUrl = img.getAttribute('data-backup') || '';
+
+        // Langkah 1..N: Coba nama/ekstensi alternatif di folder lokal images/
+        if (step < altNames.length) {
+          img.setAttribute('data-retry-step', String(step + 1));
+          img.src = 'images/' + altNames[step];
+          return;
+        }
+
+        // Langkah berikutnya: Coba URL cadangan online jika file lokal belum diunggah
+        if (step === altNames.length && backupUrl) {
+          img.setAttribute('data-retry-step', String(step + 1));
+          img.referrerPolicy = 'no-referrer';
+          img.src = backupUrl;
+          return;
+        }
+
+        // Langkah terakhir: Tampilkan kartu vektor SVG rapi dengan informasi nama file
+        img.onerror = null;
+        var label = titleText || 'Arcadia Townhouse Cimahi';
+        var hint = fileNameHint ? ('File: images/' + fileNameHint) : 'Arcadia Townhouse Cimahi';
+        var svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="540" viewBox="0 0 800 540">' +
+          '<rect width="800" height="540" fill="#064E3B"/>' +
+          '<rect x="24" y="24" width="752" height="492" rx="20" fill="none" stroke="#FCD34D" stroke-opacity="0.35" stroke-width="2"/>' +
+          '<text x="400" y="255" font-family="sans-serif" font-size="26" font-weight="700" fill="#FCD34D" text-anchor="middle">' + label + '</text>' +
+          '<text x="400" y="295" font-family="sans-serif" font-size="15" fill="#D1FAE5" text-anchor="middle">' + hint + '</text>' +
+          '</svg>';
+        img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      } catch (e) {
+        img.onerror = null;
+      }
+    };
+  </script>
+
+  <!-- Meta Pixel Code (ID: 3129369803921418) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '3129369803921418');
+    fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+
   <style>
-    /* Efek Shimmer Halus Saat Gambar Dimuat */
-    @keyframes skeletonShimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
+    .card-shadow {
+      box-shadow: 0 10px 30px -5px rgba(6, 78, 59, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
     }
-    .img-skeleton {
-      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
-      background-size: 200% 100%;
-      animation: skeletonShimmer 1.5s infinite linear;
+    .img-zoom-card {
+      cursor: zoom-in;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .img-zoom-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px -8px rgba(6, 78, 59, 0.16);
     }
   </style>
 </head>
 
-<body class="bg-white text-slate-800 font-sans antialiased selection:bg-emerald-700 selection:text-white pb-24 md:pb-0">
-  <!-- Meta Pixel Noscript -->
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-emerald-950 pb-24 md:pb-0">
+  <!-- Meta Pixel Noscript Fallback -->
   <noscript>
     <img height="1" width="1" style="display:none"
-         src="https://www.facebook.com/tr?id=3129369803921418&ev=PageView&noscript=1" alt="" />
+         src="https://www.facebook.com/tr?id=3129369803921418&ev=PageView&noscript=1"/>
   </noscript>
 
-  <!-- TOP URGENCY BAR -->
-  <div class="bg-red-600 text-white text-xs sm:text-sm font-bold py-2.5 px-4 text-center sticky top-0 z-50 shadow-sm">
-    🔥 KUOTA TERBATAS: Dari total 13 Unit Eksklusif, kini hanya tersisa <span class="bg-white text-red-700 px-2 py-0.5 rounded font-extrabold">3 UNIT TERAKHIR</span> !
+  <!-- TOP SCARCITY BAR -->
+  <div class="bg-red-600 text-white text-xs sm:text-sm font-semibold py-2.5 px-4 text-center sticky top-0 z-50 shadow-sm">
+    🔥 <strong>KUOTA TERBATAS:</strong> Dari total 13 Unit Eksklusif, kini hanya tersisa
+    <span class="bg-white text-red-700 px-2 py-0.5 rounded font-extrabold mx-1">3 UNIT TERAKHIR</span>!
   </div>
 
   <!-- HEADER NAVIGATION -->
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-[36px] sm:top-[40px] z-40">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
+      <a href="#" class="flex items-center gap-3">
         <img
-          src="./images/logo-arcadia.jpg"
-          data-alt-name="photo-2024-10-17-11-15-33"
-          data-backup-src="https://i.postimg.cc/3JCpKH2c/photo-2024-10-17-11-15-33.jpg"
+          src="images/logo-arcadia.jpg"
+          data-alt-names="logo-arcadia.png|logo-arcadia.webp|logo.jpg|logo.png"
+          data-backup="https://i.postimg.cc/3JCpKH2c/photo-2024-10-17-11-15-33.jpg"
           referrerpolicy="no-referrer"
-          data-label="ARCADIA"
-          onerror="handleImgFallback(this)"
           alt="Logo Arcadia Townhouse Cimahi"
-          class="w-10 h-10 rounded-xl object-contain bg-slate-900 p-0.5 border border-amber-500/50"
+          class="w-10 h-10 rounded-xl object-contain bg-slate-950 p-0.5 border border-amber-500/40 shadow-sm"
+          onerror="handleImgFallback(this, 'ARCADIA', 'logo-arcadia.jpg')"
         />
         <div>
-          <span class="font-serif font-extrabold text-lg text-emerald-950 tracking-wide block leading-none">ARCADIA</span>
-          <span class="text-[10px] font-bold tracking-widest text-amber-600 uppercase">Townhouse Cimahi</span>
+          <span class="text-lg font-extrabold tracking-wide font-serif text-emerald-950 block leading-none">ARCADIA</span>
+          <span class="text-[10px] tracking-widest text-amber-700 uppercase font-bold">Townhouse Cimahi</span>
         </div>
-      </div>
+      </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
-        <a href="#fasad" class="hover:text-emerald-800 transition">Tipe & Harga</a>
-        <a href="#siteplan" class="hover:text-emerald-800 transition">Siteplan & Fasilitas</a>
-        <a href="#bukti" class="hover:text-emerald-800 transition">Progres & Akad</a>
-        <a href="#lokasi" class="hover:text-emerald-800 transition">Legalitas & Lokasi</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#fasad" class="hover:text-emerald-800 transition">Tipe &amp; Harga</a>
+        <a href="#siteplan" class="hover:text-emerald-800 transition">Siteplan &amp; Fasilitas</a>
+        <a href="#progres" class="hover:text-emerald-800 transition">Progres &amp; Akad</a>
+        <a href="#legalitas" class="hover:text-emerald-800 transition">Legalitas &amp; Lokasi</a>
       </nav>
 
-      <button type="button" onclick="scrollToBooking('Header CTA')" class="bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow transition active:scale-95">
+      <button type="button" onclick="scrollToBooking('Header CTA')" class="bg-emerald-900 hover:bg-emerald-800 text-white font-bold px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm transition shadow-sm active:scale-95">
         Cek Pricelist →
       </button>
     </div>
   </header>
 
-  <!-- HERO SECTION (LIGHT & CLEAN) -->
-  <section class="bg-gradient-to-b from-emerald-50/70 via-white to-white pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-slate-100">
+  <!-- HERO SECTION -->
+  <section class="pt-10 pb-14 sm:pt-14 sm:pb-18 bg-gradient-to-b from-emerald-50/70 via-white to-white border-b border-slate-100">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-6 border border-emerald-200">
-        <span>🛡️ LEGALITAS SPLIT SHM & PBG READY • DP MASUK LANGSUNG BANGUN</span>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100/80 border border-emerald-200 text-emerald-900 text-xs font-bold mb-5">
+        <span>🛡️ SPLIT SHM &amp; PBG READY • DP MASUK LANGSUNG BANGUN</span>
       </div>
 
-      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.2] mb-5">
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.18] mb-5">
         Hunian Eksklusif 13 Unit Tanpa Drama Bank: <br class="hidden sm:inline" />
-        Nikmati <span class="text-emerald-800 underline decoration-amber-400 decoration-4">Diskon Cash Hingga Rp 192 Juta All-In!</span>
+        Nikmati <span class="text-emerald-800 underline decoration-amber-400 decoration-4 underline-offset-4">Diskon Cash Hingga Rp 192 Juta All-In!</span>
       </h1>
 
       <p class="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto mb-8 leading-relaxed">
-        Berlokasi persis di <strong class="text-slate-900">Pinggir Jalan Utama Somawinata Cipageran, Cimahi Utara</strong>. Tersedia skema <strong class="text-emerald-800">Cash Keras</strong> & <strong class="text-amber-700">Cicil Developer 12x (0% Bunga)</strong>. Sertifikat sudah pecah (Split SHM & PBG), unit langsung dibangun saat DP masuk.
+        Berlokasi persis di <strong class="text-slate-900">Pinggir Jalan Utama Somawinata Cipageran, Cimahi Utara</strong>. Tersedia skema <strong class="text-emerald-800">Cash Keras</strong> &amp; <strong class="text-amber-700">Cicil Developer 12x (0% Bunga)</strong>. Sertifikat sudah pecah (Split SHM &amp; PBG), unit langsung dibangun saat DP masuk.
       </p>
 
       <!-- 4 Key Highlights -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto mb-9 text-left">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto mb-9 text-left">
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
           <span class="text-xs text-slate-500 font-medium block">Harga Promo Mulai</span>
-          <span class="text-xl font-extrabold text-emerald-900">700 Jt-an</span>
+          <strong class="text-lg sm:text-xl font-extrabold text-emerald-900">700 Jt-an</strong>
           <span class="text-[11px] text-emerald-700 font-semibold block mt-0.5">✓ Sudah All-In Pajak</span>
         </div>
+
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
           <span class="text-xs text-slate-500 font-medium block">Skema Pembayaran</span>
-          <span class="text-xl font-extrabold text-slate-900">Cash / 12x</span>
+          <strong class="text-lg sm:text-xl font-extrabold text-slate-900">Cash / 12x</strong>
           <span class="text-[11px] text-emerald-700 font-semibold block mt-0.5">✓ 0% Bunga Bank</span>
         </div>
+
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
           <span class="text-xs text-slate-500 font-medium block">Potongan Cash Keras</span>
-          <span class="text-xl font-extrabold text-amber-600">s/d 192 Juta</span>
+          <strong class="text-lg sm:text-xl font-extrabold text-amber-600">s/d 192 Juta</strong>
           <span class="text-[11px] text-emerald-700 font-semibold block mt-0.5">✓ Hemat Biaya Nyata</span>
         </div>
+
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
           <span class="text-xs text-slate-500 font-medium block">Jaminan Legalitas</span>
-          <span class="text-xl font-extrabold text-emerald-900">SHM + PBG</span>
+          <strong class="text-lg sm:text-xl font-extrabold text-emerald-900">SHM + PBG</strong>
           <span class="text-[11px] text-emerald-700 font-semibold block mt-0.5">✓ Sertifikat Sudah Pecah</span>
         </div>
       </div>
 
       <!-- Primary CTA -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-        <button type="button" onclick="scrollToBooking('Hero Primary CTA')" class="w-full sm:w-auto bg-emerald-900 hover:bg-emerald-800 text-white font-extrabold text-base px-8 py-4 rounded-2xl shadow-lg shadow-emerald-900/20 transition transform active:scale-95">
+        <button type="button" onclick="scrollToBooking('Hero Utama')" class="w-full sm:w-auto bg-emerald-900 hover:bg-emerald-800 text-white font-extrabold text-base py-4 px-8 rounded-2xl shadow-lg shadow-emerald-900/20 transition transform active:scale-95">
           Amankan Diskon Cash 192 Juta Sekarang →
         </button>
       </div>
       <p class="text-xs text-slate-500 mt-3">
-        ✓ Tanpa BI Checking • Cek fisik dokumen Split SHM & PBG langsung di kantor pemasaran.
+        ✓ Tanpa BI Checking • Cek fisik dokumen Split SHM &amp; PBG langsung di kantor pemasaran.
       </p>
     </div>
   </section>
 
-  <!-- TIPE UNIT & GAMBAR FASAD JELAS (SIDE-BY-SIDE LIGHT CARDS) -->
-  <section id="fasad" class="py-14 sm:py-20 bg-slate-50">
+  <!-- FASAD & PILIHAN TIPE RUMAH -->
+  <section id="fasad" class="py-16 bg-slate-50/70 border-b border-slate-200/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">PILIHAN TIPE HUNIAN MODERN</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Desain Fasad Tropis Modern & Fungsional</h2>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-700">Pilihan Unit &amp; Fasad Modern Tropis</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">2 Tipe Eksklusif Mewah &amp; Fungsional</h2>
         <p class="text-sm text-slate-600 mt-2">Klik pada gambar fasad untuk memperbesar detail arsitektur bangunan.</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-8">
-        <!-- CARD 1: TIPE CALISTA -->
-        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md flex flex-col justify-between">
+        <!-- TIPE CALISTA -->
+        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden card-shadow flex flex-col justify-between">
           <div>
-            <!-- Clear Bright Facade Image -->
-            <div onclick="openImageModal(this, 'Desain Fasad Tipe Calista (LB 55 m² / LT 76 m²)')" class="relative bg-slate-100 cursor-zoom-in group overflow-hidden">
+            <div onclick="openImageModal(this, 'Desain Fasad Arcadia Townhouse — Tipe Calista (LB 55 m² / LT 76 m²)')" class="relative bg-slate-100 img-zoom-card overflow-hidden">
               <img
-                src="./images/fasad-calista.webp"
-                data-alt-name="Tropical-Twin-Villas-with-Luxury-Cars"
-                data-backup-src="https://i.postimg.cc/YS716CM6/Tropical-Twin-Villas-with-Luxury-Cars.png"
+                src="images/fasad-calista.webp"
+                data-alt-names="fasad-calista.jpg|fasad-calista.png|calista.webp|calista.jpg|Tropical-Twin-Villas-with-Luxury-Cars.png"
+                data-backup="https://i.postimg.cc/YS716CM6/Tropical-Twin-Villas-with-Luxury-Cars.png"
                 referrerpolicy="no-referrer"
-                data-label="Tipe Calista (55/76)"
-                onload="this.classList.remove('img-skeleton')"
-                onerror="handleImgFallback(this)"
-                fetchpriority="high"
                 alt="Fasad Arcadia Townhouse Tipe Calista 55/76"
-                class="w-full h-auto aspect-[4/3] object-cover img-skeleton group-hover:scale-105 transition-transform duration-500"
+                class="w-full h-64 sm:h-72 object-cover"
+                onerror="handleImgFallback(this, 'Fasad Tipe Calista (55/76)', 'fasad-calista.webp')"
               />
               <span class="absolute top-3 left-3 bg-emerald-900 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
                 TIPE CALISTA (55/76)
               </span>
-              <span class="absolute bottom-3 right-3 bg-white/95 text-slate-800 text-xs font-bold px-3 py-1 rounded-full shadow">
+              <span class="absolute bottom-3 right-3 bg-white/95 text-slate-800 text-xs font-bold px-3 py-1 rounded-full shadow border border-slate-200">
                 🔍 Klik Perbesar
               </span>
             </div>
 
-            <div class="p-6 sm:p-8">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs text-slate-400 line-through font-semibold">Normal Rp 887 Juta</span>
-                <span class="text-xs font-bold bg-red-100 text-red-700 px-2.5 py-0.5 rounded-full">Sisa 2 Unit</span>
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="text-slate-400 line-through font-medium">Normal Rp 887 Juta</span>
+                <span class="bg-red-50 text-red-700 font-bold px-2.5 py-0.5 rounded-full border border-red-200">Sisa 2 Unit</span>
               </div>
               <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">
                 Mulai <span class="text-emerald-800">Rp 700 Jt-an</span> <span class="text-xs font-normal text-slate-500">(All-In)</span>
               </div>
 
-              <!-- Specs -->
               <div class="grid grid-cols-4 gap-2 text-center bg-slate-50 p-3 rounded-2xl border border-slate-100 mb-5 text-xs">
                 <div><span class="text-slate-400 block">Bangunan</span><strong class="text-slate-900 text-sm">55 m²</strong></div>
                 <div><span class="text-slate-400 block">Tanah</span><strong class="text-slate-900 text-sm">76 m²</strong></div>
@@ -282,73 +254,68 @@
                 <div><span class="text-slate-400 block">K. Mandi</span><strong class="text-emerald-800 text-sm">2 KM</strong></div>
               </div>
 
-              <ul class="space-y-2 text-sm text-slate-600 mb-6">
-                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Tersedia Cash Keras & Cicil Developer 12x</li>
-                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Free Pajak BPHTB, AJB, BBN & Notaris</li>
-                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Gratis Kitchen Set, AC & Smart Door Lock</li>
+              <ul class="space-y-2 text-sm text-slate-700 mb-6">
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Tersedia Cash Keras &amp; Cicil Developer 12x</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Free Pajak BPHTB, AJB, BBN &amp; Notaris</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Gratis Kitchen Set, AC &amp; Smart Door Lock</li>
               </ul>
             </div>
           </div>
 
-          <div class="px-6 pb-6 sm:px-8 sm:pb-8">
-            <button type="button" onclick="scrollToBooking('Tipe CALISTA (55/76) - Mulai 700 Jt-an (Cash Keras)')" class="w-full bg-emerald-900 hover:bg-emerald-800 text-white font-bold py-3.5 px-6 rounded-xl shadow transition active:scale-95 text-sm">
+          <div class="px-6 pb-6 sm:px-7 sm:pb-7">
+            <button type="button" onclick="selectUnitAndScroll('Tipe CALISTA (55/76) - Mulai 700 Jt-an (Cash Keras)', 'Card Calista')" class="w-full bg-emerald-900 hover:bg-emerald-800 text-white font-bold py-3.5 px-5 rounded-xl transition text-sm shadow-sm active:scale-95">
               Minta Pricelist Tipe Calista →
             </button>
           </div>
         </div>
 
-        <!-- CARD 2: TIPE ELYSIUM -->
-        <div class="bg-white rounded-3xl border-2 border-amber-400 overflow-hidden shadow-md flex flex-col justify-between">
+        <!-- TIPE ELYSIUM -->
+        <div class="bg-white rounded-3xl border-2 border-amber-400 overflow-hidden card-shadow flex flex-col justify-between relative">
           <div>
-            <!-- Clear Bright Facade Image -->
-            <div onclick="openImageModal(this, 'Desain Fasad Tipe Elysium (LB 65 m² / LT 75 m²)')" class="relative bg-slate-100 cursor-zoom-in group overflow-hidden">
+            <div onclick="openImageModal(this, 'Desain Fasad Arcadia Townhouse — Tipe Elysium (LB 65 m² / LT 75 m²)')" class="relative bg-slate-100 img-zoom-card overflow-hidden">
               <img
-                src="./images/fasad-elysium.webp"
-                data-alt-name="Luxury-Modern-House-with-Glass-Balcony"
-                data-backup-src="https://i.postimg.cc/prjfQhhr/Luxury-Modern-House-with-Glass-Balcony.png"
+                src="images/fasad-elysium.webp"
+                data-alt-names="fasad-elysium.jpg|fasad-elysium.png|elysium.webp|elysium.jpg|Luxury-Modern-House-with-Glass-Balcony.png"
+                data-backup="https://i.postimg.cc/prjfQhhr/Luxury-Modern-House-with-Glass-Balcony.png"
                 referrerpolicy="no-referrer"
-                data-label="Tipe Elysium (65/75)"
-                onload="this.classList.remove('img-skeleton')"
-                onerror="handleImgFallback(this)"
-                fetchpriority="high"
                 alt="Fasad Arcadia Townhouse Tipe Elysium 65/75"
-                class="w-full h-auto aspect-[4/3] object-cover img-skeleton group-hover:scale-105 transition-transform duration-500"
+                class="w-full h-64 sm:h-72 object-cover"
+                onerror="handleImgFallback(this, 'Fasad Tipe Elysium (65/75)', 'fasad-elysium.webp')"
               />
               <span class="absolute top-3 left-3 bg-amber-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full shadow">
                 👑 TIPE ELYSIUM (65/75)
               </span>
-              <span class="absolute bottom-3 right-3 bg-white/95 text-slate-800 text-xs font-bold px-3 py-1 rounded-full shadow">
+              <span class="absolute bottom-3 right-3 bg-white/95 text-slate-800 text-xs font-bold px-3 py-1 rounded-full shadow border border-slate-200">
                 🔍 Klik Perbesar
               </span>
             </div>
 
-            <div class="p-6 sm:p-8">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs text-slate-400 line-through font-semibold">Normal Rp 1,187 M</span>
-                <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Diskon s/d 192 Jt</span>
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="text-slate-400 line-through font-medium">Normal Rp 1,187 M</span>
+                <span class="bg-amber-100 text-amber-800 font-bold px-2.5 py-0.5 rounded-full border border-amber-300">Diskon s/d 192 Jt</span>
               </div>
               <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">
                 Mulai <span class="text-amber-600">Rp 900 Jt-an</span> <span class="text-xs font-normal text-slate-500">(All-In)</span>
               </div>
 
-              <!-- Specs -->
               <div class="grid grid-cols-4 gap-2 text-center bg-amber-50/60 p-3 rounded-2xl border border-amber-100 mb-5 text-xs">
-                <div><span class="text-slate-400 block">Bangunan</span><strong class="text-slate-900 text-sm">65 m²</strong></div>
-                <div><span class="text-slate-400 block">Tanah</span><strong class="text-slate-900 text-sm">75 m²</strong></div>
-                <div><span class="text-slate-400 block">Kamar</span><strong class="text-amber-700 text-sm">3 KT</strong></div>
-                <div><span class="text-slate-400 block">K. Mandi</span><strong class="text-amber-700 text-sm">2 KM</strong></div>
+                <div><span class="text-slate-500 block">Bangunan</span><strong class="text-slate-900 text-sm">65 m²</strong></div>
+                <div><span class="text-slate-500 block">Tanah</span><strong class="text-slate-900 text-sm">75 m²</strong></div>
+                <div><span class="text-slate-500 block">Kamar</span><strong class="text-amber-700 text-sm">3 KT</strong></div>
+                <div><span class="text-slate-500 block">K. Mandi</span><strong class="text-amber-700 text-sm">2 KM</strong></div>
               </div>
 
-              <ul class="space-y-2 text-sm text-slate-600 mb-6">
-                <li class="flex items-center gap-2"><span class="text-amber-600 font-bold">✓</span> Diskon Cash Keras Hingga Rp 192 Juta All-In</li>
+              <ul class="space-y-2 text-sm text-slate-700 mb-6">
+                <li class="flex items-center gap-2"><span class="text-amber-600 font-bold">✓</span> Potongan Cash Keras hingga Rp 192 Juta All-In</li>
                 <li class="flex items-center gap-2"><span class="text-amber-600 font-bold">✓</span> Opsi Cicil Developer 12x (0% Bunga)</li>
-                <li class="flex items-center gap-2"><span class="text-amber-600 font-bold">✓</span> Gratis Kanopi, Kitchen Set Mewah, AC & Smart Lock</li>
+                <li class="flex items-center gap-2"><span class="text-amber-600 font-bold">✓</span> Gratis Kanopi, Kitchen Set Mewah, AC &amp; Smart Lock</li>
               </ul>
             </div>
           </div>
 
-          <div class="px-6 pb-6 sm:px-8 sm:pb-8">
-            <button type="button" onclick="scrollToBooking('Tipe ELYSIUM (65/75) - Mulai 900 Jt-an (Diskon Cash 192 Jt)')" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3.5 px-6 rounded-xl shadow transition active:scale-95 text-sm">
+          <div class="px-6 pb-6 sm:px-7 sm:pb-7">
+            <button type="button" onclick="selectUnitAndScroll('Tipe ELYSIUM (65/75) - Mulai 900 Jt-an (Diskon Cash 192 Jt)', 'Card Elysium')" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3.5 px-5 rounded-xl transition text-sm shadow-sm active:scale-95">
               Amankan Diskon 192 Jt Tipe Elysium →
             </button>
           </div>
@@ -358,146 +325,124 @@
   </section>
 
   <!-- SITEPLAN & 8 FASILITAS EKSKLUSIF ARCADIA -->
-  <section id="siteplan" class="py-14 sm:py-20 bg-white border-t border-slate-100">
+  <section id="siteplan" class="py-16 bg-white border-b border-slate-200/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">TATA KAWASAN & KENYAMANAN PENGHUNI</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Siteplan & 8 Fasilitas Eksklusif Arcadia</h2>
-        <p class="text-sm text-slate-600 mt-2">Dirancang sebagai private cluster 13 unit dengan sirkulasi jalan lebar (ROW 5) serta fasilitas penunjang keamanan dan gaya hidup sehat keluarga.</p>
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">Tata Kawasan &amp; Kenyamanan Penghuni</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Siteplan &amp; 8 Fasilitas Eksklusif Arcadia</h2>
+        <p class="text-sm text-slate-600 mt-2">
+          Dirancang sebagai private cluster 13 unit dengan sirkulasi jalan lebar (ROW 5) serta fasilitas penunjang keamanan dan gaya hidup sehat keluarga.
+        </p>
       </div>
 
-      <!-- Gambar Siteplan Utama -->
+      <!-- Gambar Siteplan Full Width dengan Fitur Zoom -->
       <div class="max-w-4xl mx-auto mb-12">
-        <div onclick="openImageModal(this, 'Masterplan & Ketersediaan Unit Arcadia Townhouse Cimahi')" class="relative bg-slate-100 rounded-3xl overflow-hidden border border-slate-200 shadow-lg cursor-zoom-in group">
+        <div onclick="openImageModal(this, 'Masterplan &amp; Ketersediaan Unit Arcadia Townhouse Cimahi')" class="relative rounded-3xl overflow-hidden border-2 border-emerald-900/15 bg-slate-100 card-shadow img-zoom-card">
           <img
-            src="./images/siteplan-arcadia.webp"
-            data-alt-name="Arcadia-Cimahi-Townhouse-Site-Plan"
-            data-backup-src="https://i.postimg.cc/y8dVCynq/Arcadia-Cimahi-Townhouse-Site-Plan.png"
+            src="images/siteplan-arcadia.webp"
+            data-alt-names="siteplan-arcadia.jpg|siteplan-arcadia.png|siteplan.webp|siteplan.jpg|siteplan.png|Arcadia-Cimahi-Townhouse-Site-Plan.png"
+            data-backup="https://i.postimg.cc/y8dVCynq/Arcadia-Cimahi-Townhouse-Site-Plan.png"
             referrerpolicy="no-referrer"
-            data-label="Siteplan Arcadia Townhouse Cimahi"
-            onload="this.classList.remove('img-skeleton')"
-            onerror="handleImgFallback(this)"
-            loading="eager"
-            decoding="async"
-            alt="Siteplan & Available Units Arcadia Townhouse Cimahi"
-            class="w-full h-auto object-contain img-skeleton group-hover:scale-[1.02] transition-transform duration-500"
+            alt="Siteplan &amp; Available Units Arcadia Townhouse Cimahi"
+            class="w-full h-auto max-h-[540px] object-contain mx-auto"
+            onerror="handleImgFallback(this, 'Siteplan Arcadia Townhouse Cimahi', 'siteplan-arcadia.webp')"
           />
-          <span class="absolute top-3 left-3 bg-emerald-900 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
-            🗺️ SITEPLAN & AVAILABLE UNITS
+          <span class="absolute top-3 left-3 bg-emerald-950/90 text-amber-300 text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
+            🗺️ SITEPLAN &amp; AVAILABLE UNITS
           </span>
-          <span class="absolute bottom-3 right-3 bg-white/95 text-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
-            🔍 Klik Perbesar Siteplan
+          <span class="absolute bottom-3 right-3 bg-white/95 text-slate-900 text-xs font-bold px-3.5 py-1.5 rounded-full shadow border border-slate-200">
+            🔍 Klik untuk Perbesar Siteplan
           </span>
         </div>
       </div>
 
       <!-- Grid 8 Fasilitas Arcadia -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 hover:border-emerald-300 transition">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-lg shrink-0 font-bold">🚧</div>
-          <div>
-            <h3 class="font-bold text-slate-900 text-sm">One Gate System</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Akses keluar-masuk satu pintu eksklusif.</p>
-          </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 hover:border-emerald-300 hover:bg-emerald-50/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-xl mb-3">🚧</div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">One Gate System</h3>
+          <p class="text-xs text-slate-600 mt-1">Akses keluar-masuk satu pintu eksklusif khusus penghuni cluster.</p>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 hover:border-emerald-300 transition">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-lg shrink-0 font-bold">📹</div>
-          <div>
-            <h3 class="font-bold text-slate-900 text-sm">CCTV 24 Jam</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Pemantauan keamanan kawasan non-stop.</p>
-          </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 hover:border-emerald-300 hover:bg-emerald-50/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-xl mb-3">📹</div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">CCTV 24 Jam</h3>
+          <p class="text-xs text-slate-600 mt-1">Pemantauan kamera keamanan aktif non-stop di seluruh sudut kawasan.</p>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 hover:border-emerald-300 transition">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-lg shrink-0 font-bold">👮</div>
-          <div>
-            <h3 class="font-bold text-slate-900 text-sm">Pos Security</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Penjagaan petugas keamanan di gerbang.</p>
-          </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 hover:border-emerald-300 hover:bg-emerald-50/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-xl mb-3">👮</div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Pos Security</h3>
+          <p class="text-xs text-slate-600 mt-1">Penjagaan petugas keamanan terlatih di gerbang utama 24 jam penuh.</p>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 hover:border-emerald-300 transition">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-lg shrink-0 font-bold">🕌</div>
-          <div>
-            <h3 class="font-bold text-slate-900 text-sm">Mushola</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Sarana ibadah nyaman di dalam cluster.</p>
-          </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 hover:border-emerald-300 hover:bg-emerald-50/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-xl mb-3">🕌</div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Mushola</h3>
+          <p class="text-xs text-slate-600 mt-1">Sarana ibadah bersih dan nyaman di dalam lingkungan perumahan.</p>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 hover:border-emerald-300 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg shrink-0 font-bold">🛝</div>
-          <div>
-            <h3 class="font-bold text-slate-900 text-sm">Playground</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Area bermain ramah & aman untuk anak.</p>
-          </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 hover:border-amber-300 hover:bg-amber-50/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl mb-3">🛝</div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Playground</h3>
+          <p class="text-xs text-slate-600 mt-1">Area bermain anak yang aman dan ramah keluarga di ruang terbuka hijau.</p>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 hover:border-emerald-300 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg shrink-0 font-bold">🦶</div>
-          <div>
-            <h3 class="font-bold text-slate-900 text-sm">Therapic Trail</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Jalur batu refleksi kesehatan penghuni.</p>
-          </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 hover:border-amber-300 hover:bg-amber-50/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl mb-3">👣</div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Therapic Trail</h3>
+          <p class="text-xs text-slate-600 mt-1">Jalur batu refleksi kesehatan untuk jalan santai pagi dan sore hari.</p>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 hover:border-emerald-300 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg shrink-0 font-bold">🌿</div>
-          <div>
-            <h3 class="font-bold text-slate-900 text-sm">Vertical Garden</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Taman hijau asri yang menyejukkan udara.</p>
-          </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 hover:border-amber-300 hover:bg-amber-50/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl mb-3">🌿</div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Vertical Garden</h3>
+          <p class="text-xs text-slate-600 mt-1">Taman vertikal estetik yang menjaga udara kawasan tetap sejuk dan asri.</p>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 hover:border-emerald-300 transition">
-          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg shrink-0 font-bold">🅿️</div>
-          <div>
-            <h3 class="font-bold text-slate-900 text-sm">Visitor Parking Area</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Area parkir khusus tamu agar jalan lapang.</p>
-          </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 hover:border-amber-300 hover:bg-amber-50/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl mb-3">🅿️</div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Visitor Parking Area</h3>
+          <p class="text-xs text-slate-600 mt-1">Area parkir khusus tamu sehingga jalan utama depan rumah tetap lega.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- BUKTI NYATA: PROGRES PEMBANGUNAN & FOTO AKAD KONSUMEN -->
-  <section id="bukti" class="py-14 sm:py-20 bg-white border-t border-slate-100">
+  <!-- PROGRES PEMBANGUNAN & FOTO AKAD KONSUMEN -->
+  <section id="progres" class="py-16 bg-slate-50/50 border-b border-slate-200/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">BUKTI KREDIBILITAS DEVELOPER</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Progres Pembangunan & Dokumentasi Akad</h2>
-        <p class="text-sm text-slate-600 mt-2">Bukan sekadar gambar brosur—lihat langsung progres nyata di lapangan dan momen serah terima akad bersama konsumen kami.</p>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">Bukti Kredibilitas Developer</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Progres Pembangunan &amp; Dokumentasi Akad</h2>
+        <p class="text-sm text-slate-600 mt-2">
+          Bukan sekadar gambar brosur—lihat langsung progres nyata di lapangan dan momen serah terima akad bersama konsumen kami.
+        </p>
       </div>
 
-      <!-- Grid Progres Pembangunan (2 Foto) -->
+      <!-- Progres Pembangunan Grid -->
       <div class="mb-12">
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
-            Progres Pembangunan & Infrastruktur Lokasi
+            Progres Pembangunan &amp; Infrastruktur Lokasi
           </h3>
-          <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">Update Lapangan</span>
+          <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Update Lapangan</span>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-6">
-          <div onclick="openImageModal(this, 'Akses Gerbang Utama & Infrastruktur Jalan Arcadia Townhouse')" class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm cursor-zoom-in group">
-            <div class="relative overflow-hidden">
+          <div onclick="openImageModal(this, 'Akses Gerbang Utama &amp; Infrastruktur Jalan Arcadia Townhouse')" class="bg-white border border-slate-200 rounded-2xl overflow-hidden card-shadow img-zoom-card">
+            <div class="relative">
               <img
-                src="./images/gerbang-arcadia.webp"
-                data-alt-name="Rainy-Arcadia-Townhouse-Entrance"
-                data-backup-src="https://i.postimg.cc/Dw2SJG67/Rainy-Arcadia-Townhouse-Entrance-(1).png"
+                src="images/gerbang-arcadia.webp"
+                data-alt-names="gerbang-arcadia.jpg|gerbang-arcadia.png|gerbang.webp|gerbang.jpg|Rainy-Arcadia-Townhouse-Entrance-(1).png"
+                data-backup="https://i.postimg.cc/Dw2SJG67/Rainy-Arcadia-Townhouse-Entrance-(1).png"
                 referrerpolicy="no-referrer"
-                data-label="Akses Gerbang Utama Arcadia"
-                onload="this.classList.remove('img-skeleton')"
-                onerror="handleImgFallback(this)"
-                loading="eager"
-                decoding="async"
-                alt="Akses Gerbang Arcadia Townhouse Cimahi"
-                class="w-full h-auto aspect-[16/10] object-cover img-skeleton group-hover:scale-105 transition-transform duration-500"
+                alt="Akses Gerbang Utama Arcadia Townhouse"
+                class="w-full h-56 sm:h-64 object-cover"
+                onerror="handleImgFallback(this, 'Akses Gerbang Utama Arcadia', 'gerbang-arcadia.webp')"
               />
-              <span class="absolute top-3 left-3 bg-emerald-900/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
-                Akses Gerbang Utama
-              </span>
+              <span class="absolute top-3 left-3 bg-emerald-900/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Akses Gerbang Utama</span>
             </div>
             <div class="p-4">
               <p class="font-bold text-slate-900 text-sm">Akses Gerbang Utama Arcadia Townhouse</p>
@@ -505,24 +450,18 @@
             </div>
           </div>
 
-          <div onclick="openImageModal(this, 'Progres Pembangunan Unit Arcadia Townhouse Cimahi')" class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm cursor-zoom-in group">
-            <div class="relative overflow-hidden">
+          <div onclick="openImageModal(this, 'Progres Pembangunan Unit Berjalan — Arcadia Townhouse Cimahi')" class="bg-white border border-slate-200 rounded-2xl overflow-hidden card-shadow img-zoom-card">
+            <div class="relative">
               <img
-                src="./images/progres-bangunan.webp"
-                data-alt-name="Whats-App-Image-2026-12-11-at-13-36-22"
-                data-backup-src="https://i.postimg.cc/fT73RCxv/Whats-App-Image-2026-12-11-at-13-36-22.jpg"
+                src="images/progres-bangunan.webp"
+                data-alt-names="progres-bangunan.jpg|progres-bangunan.png|progres.webp|progres.jpg|Whats-App-Image-2026-12-11-at-13-36-22.jpg"
+                data-backup="https://i.postimg.cc/fT73RCxv/Whats-App-Image-2026-12-11-at-13-36-22.jpg"
                 referrerpolicy="no-referrer"
-                data-label="Progres Bangunan Arcadia"
-                onload="this.classList.remove('img-skeleton')"
-                onerror="handleImgFallback(this)"
-                loading="eager"
-                decoding="async"
-                alt="Progres Bangunan Arcadia Townhouse Cimahi"
-                class="w-full h-auto aspect-[16/10] object-cover img-skeleton group-hover:scale-105 transition-transform duration-500"
+                alt="Progres Pembangunan Unit Arcadia Townhouse"
+                class="w-full h-56 sm:h-64 object-cover"
+                onerror="handleImgFallback(this, 'Progres Bangunan Arcadia', 'progres-bangunan.webp')"
               />
-              <span class="absolute top-3 left-3 bg-emerald-900/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
-                Progres Bangunan
-              </span>
+              <span class="absolute top-3 left-3 bg-emerald-900/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Progres Bangunan</span>
             </div>
             <div class="p-4">
               <p class="font-bold text-slate-900 text-sm">Progres Pembangunan Unit Berjalan</p>
@@ -532,60 +471,48 @@
         </div>
       </div>
 
-      <!-- Grid Dokumentasi Foto Akad Konsumen (2 Foto) -->
+      <!-- Foto Akad Konsumen Grid -->
       <div>
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-            Dokumentasi Akad & Transaksi Konsumen
+            Dokumentasi Akad &amp; Transaksi Konsumen
           </h3>
-          <span class="text-xs font-semibold text-amber-800 bg-amber-50 px-3 py-1 rounded-full">10/13 Unit Terjual</span>
+          <span class="text-xs font-semibold text-amber-800 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">10/13 Unit Terjual</span>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-6">
-          <div onclick="openImageModal(this, 'Dokumentasi Akad & Penyerahan Legalitas Konsumen Arcadia')" class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm cursor-zoom-in group">
-            <div class="relative overflow-hidden">
+          <div onclick="openImageModal(this, 'Penandatanganan Akad &amp; Verifikasi Split SHM — Arcadia Townhouse')" class="bg-white border border-slate-200 rounded-2xl overflow-hidden card-shadow img-zoom-card">
+            <div class="relative">
               <img
-                src="./images/akad-1.webp"
-                data-alt-name="Chat-GPT-Image-Dec-11-2026-02-26-36-PM"
-                data-backup-src="https://i.postimg.cc/5jcxVX4r/Chat-GPT-Image-Dec-11-2026-02-26-36-PM.png"
+                src="images/akad-1.webp"
+                data-alt-names="akad-1.jpg|akad-1.png|akad1.webp|akad1.jpg|Chat-GPT-Image-Dec-11-2026-02-26-36-PM.png"
+                data-backup="https://i.postimg.cc/5jcxVX4r/Chat-GPT-Image-Dec-11-2026-02-26-36-PM.png"
                 referrerpolicy="no-referrer"
-                data-label="Dokumentasi Akad Resmi"
-                onload="this.classList.remove('img-skeleton')"
-                onerror="handleImgFallback(this)"
-                loading="eager"
-                decoding="async"
-                alt="Dokumentasi Akad Konsumen Arcadia 1"
-                class="w-full h-auto aspect-[16/10] object-cover img-skeleton group-hover:scale-105 transition-transform duration-500"
+                alt="Dokumentasi Akad Resmi Konsumen Arcadia Townhouse"
+                class="w-full h-56 sm:h-64 object-cover"
+                onerror="handleImgFallback(this, 'Dokumentasi Akad Resmi', 'akad-1.webp')"
               />
-              <span class="absolute top-3 left-3 bg-amber-500 text-slate-950 text-[11px] font-extrabold px-2.5 py-1 rounded-lg">
-                Akad Resmi
-              </span>
+              <span class="absolute top-3 left-3 bg-amber-500 text-slate-950 text-[11px] font-extrabold px-2.5 py-1 rounded-lg">Akad Resmi</span>
             </div>
             <div class="p-4">
-              <p class="font-bold text-slate-900 text-sm">Penandatanganan Akad & Verifikasi Split SHM</p>
+              <p class="font-bold text-slate-900 text-sm">Penandatanganan Akad &amp; Verifikasi Split SHM</p>
               <p class="text-xs text-slate-500 mt-0.5">Proses akad transparan didampingi notaris/PPAT resmi.</p>
             </div>
           </div>
 
-          <div onclick="openImageModal(this, 'Momen Akad Keluarga Pembeli Unit Arcadia Townhouse')" class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm cursor-zoom-in group">
-            <div class="relative overflow-hidden">
+          <div onclick="openImageModal(this, 'Momen Akad Keluarga Pembeli Unit Arcadia Townhouse Cimahi')" class="bg-white border border-slate-200 rounded-2xl overflow-hidden card-shadow img-zoom-card">
+            <div class="relative">
               <img
-                src="./images/akad-2.webp"
-                data-alt-name="Signing-Documents-in-the-Lounge"
-                data-backup-src="https://i.postimg.cc/nM8HJXFP/Signing-Documents-in-the-Lounge.png"
+                src="images/akad-2.webp"
+                data-alt-names="akad-2.jpg|akad-2.png|akad2.webp|akad2.jpg|Signing-Documents-in-the-Lounge.png"
+                data-backup="https://i.postimg.cc/nM8HJXFP/Signing-Documents-in-the-Lounge.png"
                 referrerpolicy="no-referrer"
-                data-label="Momen Akad Konsumen"
-                onload="this.classList.remove('img-skeleton')"
-                onerror="handleImgFallback(this)"
-                loading="eager"
-                decoding="async"
-                alt="Dokumentasi Akad Konsumen Arcadia 2"
-                class="w-full h-auto aspect-[16/10] object-cover img-skeleton group-hover:scale-105 transition-transform duration-500"
+                alt="Momen Akad Keluarga Pembeli Unit Arcadia"
+                class="w-full h-56 sm:h-64 object-cover"
+                onerror="handleImgFallback(this, 'Momen Akad Konsumen', 'akad-2.webp')"
               />
-              <span class="absolute top-3 left-3 bg-amber-500 text-slate-950 text-[11px] font-extrabold px-2.5 py-1 rounded-lg">
-                Akad Konsumen
-              </span>
+              <span class="absolute top-3 left-3 bg-amber-500 text-slate-950 text-[11px] font-extrabold px-2.5 py-1 rounded-lg">Akad Konsumen</span>
             </div>
             <div class="p-4">
               <p class="font-bold text-slate-900 text-sm">Momen Akad Keluarga Pembeli Unit Arcadia</p>
@@ -597,104 +524,131 @@
     </div>
   </section>
 
-  <!-- RINGKASAN LEGALITAS & AKSES LOKASI STRATEGIS -->
-  <section id="lokasi" class="py-14 sm:py-20 bg-slate-50 border-t border-slate-200/70">
+  <!-- LEGALITAS, KEUNTUNGAN & LOKASI STRATEGIS -->
+  <section id="legalitas" class="py-16 bg-white border-b border-slate-200">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="grid md:grid-cols-2 gap-8 items-start">
-        <!-- Jaminan Legalitas -->
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">100% AMAN & TERJAMIN</span>
-          <h3 class="text-2xl font-extrabold text-slate-900 mt-1 mb-4">Keunggulan Transaksi di Arcadia</h3>
-          <ul class="space-y-3.5 text-sm text-slate-600">
-            <li class="flex items-start gap-3">
-              <span class="text-emerald-600 font-extrabold mt-0.5">✓</span>
-              <span><strong class="text-slate-900">Split SHM & PBG Ready:</strong> Sertifikat sudah pecah per kavling, bukan sertifikat induk.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-emerald-600 font-extrabold mt-0.5">✓</span>
-              <span><strong class="text-slate-900">DP Masuk Langsung Bangun:</strong> Tanpa menunggu lama, pembangunan langsung berjalan.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-emerald-600 font-extrabold mt-0.5">✓</span>
-              <span><strong class="text-slate-900">Cash Keras & Cicil 12x:</strong> Langsung ke developer tanpa bunga bank & tanpa BI Checking.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-emerald-600 font-extrabold mt-0.5">✓</span>
-              <span><strong class="text-slate-900">Harga Sudah All-In:</strong> Bebas biaya pajak BPHTB, AJB, balik nama SHM & notaris.</span>
-            </li>
-          </ul>
-        </div>
 
-        <!-- Akses Lokasi -->
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">LOKASI PINGGIR JALAN UTAMA</span>
-          <h3 class="text-2xl font-extrabold text-slate-900 mt-1 mb-4">Jl. Somawinata Cipageran, Cimahi</h3>
-          <div class="grid grid-cols-2 gap-3 text-sm">
-            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
-              <strong class="text-emerald-900 text-lg block">5 Menit</strong>
-              <span class="text-xs text-slate-600">Kantor BPJS Cimahi</span>
+        <!-- Kolom Legalitas & Keamanan Transaksi -->
+        <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 card-shadow">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">100% Aman &amp; Transparan</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 mb-5">Kenapa Pembeli Cerdas Memilih Arcadia?</h3>
+
+          <div class="space-y-4 text-sm">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shrink-0">1</span>
+              <div>
+                <strong class="text-slate-900 block">Legalitas Sudah Split SHM &amp; PBG</strong>
+                <span class="text-slate-600 text-xs">Sertifikat sudah pecah per unit, siap langsung balik nama ke atas nama Anda.</span>
+              </div>
             </div>
-            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
-              <strong class="text-emerald-900 text-lg block">8 Menit</strong>
-              <span class="text-xs text-slate-600">Alun-Alun & Pemkot Cimahi</span>
+
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shrink-0">2</span>
+              <div>
+                <strong class="text-slate-900 block">DP Masuk Langsung Bangun</strong>
+                <span class="text-slate-600 text-xs">Tanpa menunggu kuota penuh, progres pembangunan unit Anda langsung dikerjakan.</span>
+              </div>
             </div>
-            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
-              <strong class="text-emerald-900 text-lg block">10 Menit</strong>
-              <span class="text-xs text-slate-600">Transmart Cimahi</span>
+
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shrink-0">3</span>
+              <div>
+                <strong class="text-slate-900 block">Cash Keras &amp; Cicil Developer 12x (0% Bunga)</strong>
+                <span class="text-slate-600 text-xs">Bebas riba, tanpa BI Checking, transaksi langsung bersama developer.</span>
+              </div>
             </div>
-            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
-              <strong class="text-emerald-900 text-lg block">15 Menit</strong>
-              <span class="text-xs text-slate-600">Tol Baros & Tol Padalarang</span>
+
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold shrink-0">4</span>
+              <div>
+                <strong class="text-slate-900 block">Harga Sudah All-In + Bonus Furnished</strong>
+                <span class="text-slate-600 text-xs">Gratis pajak BPHTB, BBN, Notaris, Kitchen Set, AC &amp; Smart Door Lock.</span>
+              </div>
             </div>
           </div>
         </div>
+
+        <!-- Kolom Lokasi Strategis -->
+        <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 card-shadow">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Pinggir Jalan Utama Somawinata</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 mb-5">Akses Cepat ke Pusat Kota Cimahi</h3>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-200">
+              <strong class="text-lg font-extrabold text-emerald-900 block">5 Menit</strong>
+              <span class="text-slate-600">BPJS Kesehatan Cimahi</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-200">
+              <strong class="text-lg font-extrabold text-emerald-900 block">8 Menit</strong>
+              <span class="text-slate-600">Alun-Alun &amp; Pemkot Cimahi</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-200">
+              <strong class="text-lg font-extrabold text-emerald-900 block">10 Menit</strong>
+              <span class="text-slate-600">Transmart Cimahi</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-200">
+              <strong class="text-lg font-extrabold text-emerald-900 block">13 Menit</strong>
+              <span class="text-slate-600">RSUD Cibabat</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-200">
+              <strong class="text-lg font-extrabold text-emerald-900 block">15 Menit</strong>
+              <span class="text-slate-600">Gerbang Tol Baros &amp; Padalarang</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-200">
+              <strong class="text-lg font-extrabold text-emerald-900 block">17 Menit</strong>
+              <span class="text-slate-600">Kampus UNJANI Cimahi</span>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- FORMULIR KONVERSI WHATSAPP CEPAT -->
+  <!-- FORMULIR KONVERSI WHATSAPP -->
   <section id="booking" class="py-16 sm:py-20 bg-emerald-950 text-white">
     <div class="max-w-xl mx-auto px-4 sm:px-6 text-center">
-      <span class="inline-block bg-amber-400 text-slate-950 text-xs font-extrabold px-3.5 py-1 rounded-full uppercase mb-4">
-        SISA 3 UNIT TERAKHIR
+      <span class="inline-block bg-amber-400 text-slate-950 text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-4">
+        Amankan Sisa 3 Unit Terakhir
       </span>
       <h2 class="text-2xl sm:text-4xl font-extrabold mb-3">
-        Amankan Harga Promo Cash & 12x Sekarang
+        Kunci Diskon Cash Hingga Rp 192 Juta Sekarang
       </h2>
-      <p class="text-sm text-emerald-100/80 mb-8">
-        Isi data singkat di bawah untuk mendapatkan rincian pricelist resmi Cash Keras / Cicil 12x & cek legalitas Split SHM langsung via WhatsApp.
+      <p class="text-sm text-emerald-200 mb-8">
+        Isi data singkat di bawah untuk mendapatkan rincian pricelist resmi Cash Keras / Cicil 12x &amp; cek legalitas Split SHM langsung via WhatsApp.
       </p>
 
       <form onsubmit="handleFormSubmit(event)" class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl text-left space-y-4">
         <div>
-          <label for="waUnitSelect" class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Tipe Unit & Skema:</label>
+          <label for="waUnitSelect" class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Tipe Unit &amp; Skema:</label>
           <select id="waUnitSelect" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-emerald-700">
             <option value="Tipe CALISTA (55/76) - Mulai 700 Jt-an (Cash Keras)">Tipe CALISTA (55/76) - Mulai 700 Jt-an (Cash Keras)</option>
-            <option value="Tipe CALISTA (55/76) - Cicil Developer 12x (0% Bunga)">Tipe CALISTA (55/76) - Cicil Developer 12x (0% Bunga)</option>
+            <option value="Tipe CALISTA (55/76) - Skema Cicil Developer 12x">Tipe CALISTA (55/76) - Skema Cicil Developer 12x</option>
             <option value="Tipe ELYSIUM (65/75) - Mulai 900 Jt-an (Diskon Cash 192 Jt)">Tipe ELYSIUM (65/75) - Mulai 900 Jt-an (Diskon Cash 192 Jt)</option>
-            <option value="Tipe ELYSIUM (65/75) - Cicil Developer 12x (0% Bunga)">Tipe ELYSIUM (65/75) - Cicil Developer 12x (0% Bunga)</option>
+            <option value="Tipe ELYSIUM (65/75) - Skema Cicil Developer 12x">Tipe ELYSIUM (65/75) - Skema Cicil Developer 12x</option>
           </select>
         </div>
 
         <div>
           <label for="waBuyerName" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap Anda:</label>
-          <input type="text" id="waBuyerName" required placeholder="Contoh: Bpk. Hendra Wijaya" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-700" />
+          <input type="text" id="waBuyerName" required placeholder="Contoh: Bpk. Hendra Wijaya" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-700">
         </div>
 
         <div>
           <label for="waVisitDay" class="block text-xs font-bold text-slate-700 mb-1.5">Rencana Kunjungan / Info:</label>
           <select id="waVisitDay" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-emerald-700">
-            <option value="Kirim Pricelist Cash & 12x Dulu">Kirim Pricelist Cash & 12x Dulu via WA</option>
-            <option value="Survey Lokasi Hari Ini / Besok">Jadwal Survey Lokasi Hari Ini / Besok</option>
-            <option value="Survey Akhir Pekan (Sabtu / Minggu)">Jadwal Survey Akhir Pekan (Sabtu / Minggu)</option>
+            <option value="Kirim Pricelist Cash & 12x Dulu">Kirim Pricelist Cash &amp; 12x Dulu via WA</option>
+            <option value="Survey Lokasi Hari Ini / Besok">Survey Lokasi &amp; Cek Legalitas (Hari Ini / Besok)</option>
+            <option value="Survey Akhir Pekan (Sabtu / Minggu)">Survey Akhir Pekan (Sabtu / Minggu)</option>
           </select>
         </div>
 
-        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-base py-4 rounded-xl shadow-lg transition transform active:scale-95 flex items-center justify-center gap-2 mt-2">
-          <span>💬 KIRIM & AMANKAN PROMO VIA WA</span>
+        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-base py-4 rounded-xl shadow-lg transition transform active:scale-95 mt-2">
+          💬 KIRIM &amp; AMANKAN PROMO VIA WA
         </button>
 
-        <p class="text-[11px] text-center text-slate-400">
+        <p class="text-[11px] text-center text-slate-500 pt-1">
           🔒 Privasi 100% aman. Terhubung langsung ke Marketing Resmi Arcadia Cimahi.
         </p>
       </form>
@@ -702,109 +656,96 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-slate-900 text-slate-400 py-8 text-center text-xs px-4">
+  <footer class="bg-slate-950 text-slate-400 py-8 text-center text-xs px-4">
     <p class="font-bold text-white text-sm mb-1">ARCADIA TOWNHOUSE CIMAHI</p>
-    <p class="mb-2">Jl. Somawinata Cipageran, Cimahi Utara • Cluster Eksklusif 13 Unit</p>
+    <p class="mb-2">Jl. Utama Somawinata, Cipageran, Kec. Cimahi Utara, Kota Cimahi</p>
     <p class="text-[11px] text-slate-500">© 2026 Arcadia Townhouse Cimahi. Hak Cipta Dilindungi.</p>
   </footer>
 
-  <!-- STICKY MOBILE CTA BAR -->
+  <!-- STICKY BOTTOM MOBILE CTA -->
   <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 p-3 z-50 md:hidden flex items-center justify-between gap-3 shadow-lg">
-    <div class="pl-1">
-      <span class="text-[10px] font-extrabold text-amber-600 uppercase block">Diskon Cash s/d 192 Jt</span>
+    <div>
+      <span class="text-[10px] font-extrabold text-amber-700 uppercase block">Diskon Cash s/d 192 Jt</span>
       <span class="text-xs font-bold text-slate-900">Split SHM • Cash / 12x</span>
     </div>
-    <button type="button" onclick="scrollToBooking('Mobile Sticky Bar')" class="bg-emerald-900 text-white font-extrabold text-xs px-5 py-3 rounded-xl shadow active:scale-95">
+    <button type="button" onclick="scrollToBooking('Sticky Mobile')" class="bg-emerald-900 text-white font-extrabold text-xs px-5 py-3 rounded-xl shadow active:scale-95">
       Ambil Promo →
     </button>
   </div>
 
   <!-- LIGHTBOX MODAL UNTUK ZOOM GAMBAR -->
-  <div id="imageZoomModal" onclick="closeImageModal(event, false)" class="fixed inset-0 z-[60] bg-black/90 hidden items-center justify-center p-4">
+  <div id="imageZoomModal" onclick="closeImageModal(event)" class="fixed inset-0 z-[60] bg-black/90 hidden items-center justify-center p-4">
     <div class="max-w-4xl w-full flex flex-col items-center">
       <div class="w-full flex items-center justify-between mb-3 text-white">
-        <span id="zoomModalCaption" class="text-xs sm:text-sm font-bold">Preview Gambar</span>
-        <button type="button" onclick="closeImageModal(event, true)" class="bg-white/20 hover:bg-white/30 text-white text-xs font-bold px-3.5 py-1.5 rounded-full">
+        <span id="zoomModalCaption" class="text-xs sm:text-sm font-bold text-amber-300">Preview Gambar</span>
+        <button type="button" onclick="closeImageModal(event, true)" class="bg-white/15 hover:bg-red-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition">
           ✕ Tutup
         </button>
       </div>
-      <img id="zoomModalImg" src="" referrerpolicy="no-referrer" alt="Preview Ukuran Penuh" class="max-w-full max-h-[82vh] rounded-2xl object-contain bg-white shadow-2xl" />
+      <img id="zoomModalImg" src="" alt="Preview Ukuran Penuh" class="max-w-full max-h-[82vh] object-contain rounded-2xl bg-white shadow-2xl">
     </div>
   </div>
 
-  <!-- JAVASCRIPT UTAMA (TERSTRUKTUR, AMAN & ANTI-ERROR) -->
   <script>
-    const WA_NUMBER = "6285188517599";
+    // Nomor WhatsApp Resmi Marketing Arcadia Cimahi
+    const WA_NUMBER = '6285188517599';
 
-    // Modal Lightbox untuk Perbesar Gambar (Otomatis mengambil gambar yang sedang tampil)
-    function openImageModal(sourceOrEl, captionText) {
+    // Buka Modal Zoom Gambar
+    function openImageModal(containerEl, caption) {
       try {
         const modal = document.getElementById('imageZoomModal');
-        const modalImg = document.getElementById('zoomModalImg');
-        const caption = document.getElementById('zoomModalCaption');
-        if (!modal || !modalImg || !caption) return;
-
-        let resolvedSrc = '';
-        if (typeof sourceOrEl === 'string') {
-          resolvedSrc = sourceOrEl;
-        } else if (sourceOrEl && sourceOrEl.querySelector) {
-          const childImg = sourceOrEl.querySelector('img');
-          if (childImg) {
-            resolvedSrc = childImg.currentSrc || childImg.src;
-          }
+        const img = document.getElementById('zoomModalImg');
+        const cap = document.getElementById('zoomModalCaption');
+        const activeImg = containerEl ? containerEl.querySelector('img') : null;
+        if (modal && img && cap && activeImg) {
+          img.src = activeImg.currentSrc || activeImg.src;
+          cap.innerText = caption;
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
         }
-
-        if (!resolvedSrc) return;
-        modalImg.onerror = function () { handleImgFallback(modalImg); };
-        modalImg.src = resolvedSrc;
-        caption.innerText = captionText || 'Preview Gambar';
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
       } catch (err) {
-        console.warn('Open modal error:', err);
+        console.warn('Zoom modal error:', err);
       }
     }
 
-    function closeImageModal(e, forceClose) {
-      try {
-        const modal = document.getElementById('imageZoomModal');
-        if (!modal) return;
-        if (forceClose || (e && e.target === modal)) {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-        }
-      } catch (err) {
-        console.warn('Close modal error:', err);
+    function closeImageModal(e, force) {
+      const modal = document.getElementById('imageZoomModal');
+      if (modal && (force || e.target === modal)) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
       }
     }
 
-    // Scroll Halus ke Formulir Booking + Otomatis Pilih Unit & Fokus ke Kolom Nama
-    function scrollToBooking(preselectUnit) {
+    // Scroll halus ke Formulir Booking WhatsApp
+    function scrollToBooking(source) {
       try {
-        const unitSelect = document.getElementById('waUnitSelect');
-        if (unitSelect && preselectUnit) {
-          for (let i = 0; i < unitSelect.options.length; i++) {
-            if (unitSelect.options[i].value === preselectUnit) {
-              unitSelect.selectedIndex = i;
-              break;
-            }
-          }
-        }
-
         const el = document.getElementById('booking');
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
-          setTimeout(function () {
-            const nameInput = document.getElementById('waBuyerName');
-            if (nameInput) nameInput.focus({ preventScroll: true });
-          }, 550);
         }
+        setTimeout(function () {
+          const nameInput = document.getElementById('waBuyerName');
+          if (nameInput) nameInput.focus({ preventScroll: true });
+        }, 500);
       } catch (err) {
         console.warn('Scroll error:', err);
       }
     }
 
-    // Pengiriman Formulir Booking ke WhatsApp (Satu-satunya pemicu AddToCart)
+    // Pilih tipe unit secara otomatis dan arahkan ke Formulir Booking WhatsApp
+    function selectUnitAndScroll(unitValue, source) {
+      try {
+        const selectEl = document.getElementById('waUnitSelect');
+        if (selectEl) {
+          selectEl.value = unitValue;
+        }
+        scrollToBooking(source);
+      } catch (err) {
+        console.warn('Select unit error:', err);
+      }
+    }
+
+    // Pengiriman Formulir Booking ke WhatsApp (Satu-satunya pemicu AddToCart dengan Safe Delay 350ms)
     function handleFormSubmit(e) {
       try {
         if (e && e.preventDefault) e.preventDefault();
@@ -817,20 +758,25 @@
         const unitValue = isElysium ? 995000000 : 750000000;
         const unitId = isElysium ? 'ARCADIA-ELYSIUM-65-CASH' : 'ARCADIA-CALISTA-55-CASH';
 
+        const message = 'Halo Tim Marketing Arcadia Townhouse Cimahi,\n\nNama saya: *' + name + '*\nPilihan Unit: *' + unit + '*\nRencana: *' + visit + '*\n\nMohon amankan kuota Diskon Cash hingga 192 Juta All-In dan kirimkan detail pricelist serta info legalitas Split SHM & PBG. Terima kasih. [META:LP]';
+        const waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message);
+
+        // Kirim sinyal AddToCart sebelum halaman diarahkan ke WhatsApp
         if (typeof fbq === 'function') {
           fbq('track', 'AddToCart', {
             content_name: unit,
             content_type: 'product',
             content_ids: [unitId],
-            buyer_name: name,
-            visit_schedule: visit,
             value: unitValue,
             currency: 'IDR'
+          }, {
+            eventID: 'atc_' + Date.now()
           });
         }
 
-        const message = 'Halo Tim Marketing Arcadia Townhouse Cimahi,\n\nNama saya: *' + name + '*\nPilihan Unit: *' + unit + '*\nRencana: *' + visit + '*\n\nMohon amankan kuota Diskon Cash hingga 192 Juta All-In dan kirimkan detail pricelist serta info legalitas Split SHM & PBG. Terima kasih. [META:LP]';
-        window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message), '_blank');
+        setTimeout(function () {
+          window.location.href = waUrl;
+        }, 350);
       } catch (err) {
         console.warn('Form submit error:', err);
       }
